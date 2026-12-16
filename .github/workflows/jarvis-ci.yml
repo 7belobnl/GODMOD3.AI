@@ -1,0 +1,39 @@
+name: Jarvis native core CI
+
+on:
+  push:
+    paths:
+      - "JARVIS/**"
+      - ".github/workflows/jarvis-ci.yml"
+  pull_request:
+    paths:
+      - "JARVIS/**"
+      - ".github/workflows/jarvis-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-checks:
+    name: Rust format, lint and tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Check formatting
+        run: cargo fmt --manifest-path JARVIS/runtime/Cargo.toml --all -- --check
+      - name: Run Clippy
+        run: cargo clippy --manifest-path JARVIS/runtime/Cargo.toml --all-targets -- -D warnings
+      - name: Run unit tests
+        run: cargo test --manifest-path JARVIS/runtime/Cargo.toml --all-targets
+      - name: Run JVL example
+        run: |
+          output="$(cargo run --quiet --manifest-path JARVIS/runtime/Cargo.toml -- run JARVIS/examples/hello.jvl)"
+          printf '%s\n' "$output"
+          printf '%s\n' "$output" | grep -Fx "42"
+          printf '%s\n' "$output" | grep -Fx "Jarvis is running locally"
