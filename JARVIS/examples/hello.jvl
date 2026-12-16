@@ -1,0 +1,7 @@
+# JVL 0.1 — first local program
+let answer = 6
+let factor = 7
+mul result answer factor
+print result
+let greeting = "Jarvis is running locally"
+print greeting
