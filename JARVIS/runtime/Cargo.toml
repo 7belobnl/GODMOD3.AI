@@ -1,0 +1,14 @@
+[package]
+name = "jarvis-runtime"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "Local-first native core and JVL interpreter for Jarvis"
+
+[[bin]]
+name = "jarvis"
+path = "src/main.rs"
+
+[dependencies]
+
+[dev-dependencies]
